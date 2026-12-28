@@ -14,11 +14,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - name: Verify compiler selection with an incompatible system command
+        run: |
+          mkdir -p "$RUNNER_TEMP/legacy"
+          printf '#!/bin/sh\nexit 91\n' > "$RUNNER_TEMP/legacy/verilator"
+          chmod +x "$RUNNER_TEMP/legacy/verilator"
+          PATH="$RUNNER_TEMP/legacy:$PATH" python scripts/simulator.py --version
       - run: python scripts/check.py
       - name: Check native coverage and independent counters
         shell: bash
         run: |
-          verilator-cli --version
           make verify
           diff -u results/summary.txt build/summary.txt
           diff -u results/cross.csv build/cross.csv

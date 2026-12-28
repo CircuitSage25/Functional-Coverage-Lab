@@ -34,7 +34,7 @@ The first ten requests fill and drain the FIFO, including one rejected operation
 
 ## Reproduce the run
 
-Use Linux with Git, GNU Make, g++, and Python 3.12. From a fresh checkout, install the [pinned simulator dependencies](requirements.txt) in a virtual environment.
+Use Linux with Git, Perl, GNU Make, a C++20 compiler (g++ 12 or later) and Python 3.12. From a fresh checkout, install the [pinned simulator dependencies](requirements.txt) in a virtual environment.
 
 ```sh
 python3 -m venv .venv
@@ -43,6 +43,8 @@ python -m pip install -r requirements.txt
 make verify
 python scripts/check.py
 ```
+
+The [compiler launcher](scripts/simulator.py) uses the pinned Python wheel even when an older Verilator is on the system PATH. Check the active version with `python3 scripts/simulator.py --version`.
 
 The [runner](scripts/verify.py) writes logs and a GTKWave-compatible `build/trace.vcd`. To regenerate the screenshot locally, install Playwright with `python -m pip install playwright`, run `python -m playwright install chromium` and use `make capture`. The [workflow](.github/workflows/verify.yml) compares a fresh summary with the published result.
 
