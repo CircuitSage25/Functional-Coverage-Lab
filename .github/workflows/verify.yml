@@ -1,0 +1,35 @@
+name: FIFO coverage regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/check.py
+      - name: Check native coverage and independent counters
+        shell: bash
+        run: |
+          verilator-cli --version
+          make verify
+          diff -u results/summary.txt build/summary.txt
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat build/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          retention-days: 7
+          path: |
+            build/*.log
+            build/*.txt
+            build/*.vcd

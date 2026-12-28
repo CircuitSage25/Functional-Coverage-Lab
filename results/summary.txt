@@ -1,0 +1,8 @@
+DETECTED +CORRUPT | FIFO ordering mismatch
+TRACE fill/drain reached 10 of 20 cross bins
+TRACE op=00 hits=1 1 1 1 1
+TRACE op=01 hits=1 2 2 2 2
+TRACE op=10 hits=1 2 2 2 1
+TRACE op=11 hits=1 1 1 1 1
+TRACE native covergroup=100.00%
+PASS 20/20 cross bins | 27 samples | 12 writes | 12 ordered reads

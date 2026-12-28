@@ -1,0 +1,12 @@
+VERILATOR ?= verilator-cli
+SOURCES := $(wildcard rtl/*.sv tb/*.sv)
+.PHONY: verify capture
+verify: build/obj/Vbench
+	python3 scripts/verify.py
+
+build/obj/Vbench: $(SOURCES)
+	mkdir -p build
+	$(VERILATOR) --binary --coverage-user -j 2 --timing --trace --assert --top-module bench --Mdir build/obj $(SOURCES)
+
+capture: verify
+	python3 scripts/capture.py

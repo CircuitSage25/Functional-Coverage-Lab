@@ -1,0 +1,4 @@
+*.sv linguist-language=SystemVerilog
+# Count design and testbench sources. Exclude build and capture helpers.
+scripts/** -linguist-detectable
+Makefile -linguist-detectable

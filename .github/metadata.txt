@@ -1,0 +1,2 @@
+FIFO verification with functional coverage of operations, occupancy boundaries and their combinations.
+systemverilog design-verification verilator functional-coverage fifo covergroups cross-coverage
