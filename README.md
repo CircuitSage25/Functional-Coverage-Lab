@@ -30,7 +30,7 @@ The covergroup samples the requested operation and occupancy before the active e
 | Partly filled | Return the head and append the new byte |
 | Full | Return the old head and reuse the released slot |
 
-The first ten requests fill and drain the FIFO, including one rejected operation at each boundary. The second sequence explicitly visits idle and simultaneous requests at every depth. Each row below lists hit counts from empty through full.
+The first ten requests fill and drain the FIFO, including one rejected operation at each boundary. The second sequence explicitly visits idle and simultaneous requests at every depth. The [cross matrix](results/cross.csv) lists hit counts from empty through full. The runner compares each native coverage.dat bin with the independent counter for that command and depth.
 
 ## Reproduce the run
 
@@ -60,6 +60,10 @@ TRACE op=11 hits=1 1 1 1 1
 TRACE native covergroup=100.00%
 PASS 20/20 cross bins | 27 samples | 12 writes | 12 ordered reads
 ```
+
+## Generic synthesis
+
+With Yosys 0.52 on your PATH, run `make synth`. The [synthesis report](results/synthesis.txt) records the mapped logic for `fifo` and the structural check. The testbench is excluded. The netlist in `build/netlist.v` has no device timing model. The functional tests above exercise the SystemVerilog source.
 
 ## Scope and next experiment
 

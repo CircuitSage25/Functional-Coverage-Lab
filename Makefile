@@ -10,3 +10,8 @@ build/obj/Vbench: $(SOURCES)
 
 capture: verify
 	python3 scripts/capture.py
+
+.PHONY: synth
+synth:
+	mkdir -p build
+	yosys -Q -l build/synthesis.log -p 'read_verilog -sv rtl/fifo.sv; synth -top fifo; check -assert; stat; write_verilog -noattr build/netlist.v'

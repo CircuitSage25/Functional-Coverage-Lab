@@ -1,0 +1,5 @@
+command,level0,level1,level2,level3,level4
+idle,1,1,1,1,1
+get,1,2,2,2,2
+put,1,2,2,2,1
+both,1,1,1,1,1

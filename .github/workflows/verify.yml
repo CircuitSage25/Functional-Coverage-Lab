@@ -21,6 +21,7 @@ jobs:
           verilator-cli --version
           make verify
           diff -u results/summary.txt build/summary.txt
+          diff -u results/cross.csv build/cross.csv
           echo '```text' >> "$GITHUB_STEP_SUMMARY"
           cat build/summary.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -33,3 +34,4 @@ jobs:
             build/*.log
             build/*.txt
             build/*.vcd
+            build/*.csv

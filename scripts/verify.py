@@ -1,6 +1,7 @@
 """Require each injected error to fail for its own reason, then record a clean trace."""
 from pathlib import Path
 import resource
+import re
 import subprocess
 
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -37,3 +38,20 @@ if (build / "trace.vcd").stat().st_size < 500:
 summary = "\n".join(report) + "\n"
 (build / "summary.txt").write_text(summary)
 print(summary, end="")
+
+# Check the simulator's per-bin counts as well as the SV model's total.
+
+raw = Path("coverage.dat").read_text()
+matrix = ["command,level0,level1,level2,level3,level4"]
+for index, command in enumerate(("idle", "get", "put", "both")):
+    row = []
+    for depth in range(5):
+        key = f"bench.activity.combinations.<{command},values[{depth}]>"
+        counts = re.findall(re.escape(key) + r"' (\d+)", raw)
+        if len(counts) != 1 or int(counts[0]) == 0:
+            raise SystemExit(f"Missing or duplicate simulator bin {key}")
+        row.append(counts[0])
+    if f"TRACE op={index:02b} hits=" + " ".join(row) not in report:
+        raise SystemExit(f"Native bin counts differ for {command}")
+    matrix.append(",".join([command] + row))
+(build / "cross.csv").write_text("\n".join(matrix) + "\n")
