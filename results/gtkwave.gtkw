@@ -1,0 +1,27 @@
+[size] 1490 405
+[pos] 20 20
+*-13.45531233 76000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[timestart] 40000
+[sst_width] 1
+[signals_width] 316
+[sst_expanded] 0
+@200
+-Stimulus
+@28
+bench.clk
+@28
+bench.push
+@28
+bench.pop
+@22
+bench.din[7:0]
+@200
+-FIFO status and data
+@22
+bench.level[2:0]
+@28
+bench.wrote
+@28
+bench.read_ok
+@22
+bench.dout[7:0]
